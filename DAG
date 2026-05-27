@@ -1,0 +1,14 @@
+DAG - (Directed Acyclic Graph)
+
+In Apache Spark, DAG stands for Directed Acyclic Graph. 
+It is the foundation of Spark's execution engine, representing the logical sequence of operations (transformations) applied to data before they are executed on the cluster.
+
+##Breaking Down the Name
+Directed: The operations are unidirectional; they flow in a specific order from the source data to the final result.
+Acyclic: There are no loops or cycles in the execution plan.
+Graph: The entire computation is represented as a series of nodes (data partitions) connected by edges (transformations).
+
+##Why is the DAG important?
+Lazy Evaluation: Spark records transformations in the DAG but doesn't immediately execute them. Computation only begins when an action (like collect() or save()) is triggered.
+Global Optimization: By seeing the entire data pipeline at once, Spark's Catalyst Optimizer can reorder steps, pipeline operations, and minimize unnecessary data shuffling to improve performance.
+Fault Tolerance: Because the DAG traces the lineage (the exact chain of operations), Spark can perfectly recreate any lost or corrupted data in the event of a worker node failure.
